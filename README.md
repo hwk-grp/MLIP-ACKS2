@@ -1,4 +1,4 @@
-# NequIP-ACKS2
+# A Charge-Consistent Long-Range Machine-Learned Interatomic Potential Compatible with Quantum Linear System Algorithms
 
 NequIP with QEq and ACKS2 charge equilibration.
 
