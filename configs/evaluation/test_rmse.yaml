@@ -1,0 +1,9 @@
+# Test metrics.
+metrics_components:
+  - - forces
+    - rmse
+  - - total_energy
+    - rmse
+    - PerAtom: true
+  - - initial_charges
+    - rmse

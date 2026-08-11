@@ -1,0 +1,23 @@
+# Carbon-chain ACKS2 training.
+include_file_as_baseline_config: configs/base.yaml
+
+dataset_file_name: datasets/Carbon-chain/Carbon-chain-angstrom-ev.extxyz
+chemical_symbols: [H, C]
+atomic_numbers: [1, 6]
+l_max: 1
+invariant_layers: 2
+pbc: false
+
+batch_size: 100
+n_train: 3500
+n_val: 750
+max_epochs: 5000
+lr_scheduler_factor: 0.5
+lr_scheduler_patience: 50
+early_stopping_delta:
+  validation_loss: 0.0001
+
+root: results/acks2/carbon_chain
+run_name: carbon_chain_acks2
+model_type: acks2
+acks2_residual_alpha: 1.0

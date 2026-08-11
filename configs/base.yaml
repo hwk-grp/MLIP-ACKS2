@@ -1,0 +1,63 @@
+# Shared training settings.
+model_builders:
+  - SimpleIrrepsConfig
+  - EnergyModel
+  - PerSpeciesRescale
+  - ForceOutput
+  - RescaleEnergyEtc
+
+wandb: false
+allow_tf32: false
+default_dtype: float32
+model_dtype: float32
+device: cuda
+
+seed: 123
+dataset_seed: 456
+append: true
+dataset: ase
+ase_args:
+  format: extxyz
+dataset_AtomicData_options:
+  r_max: 5.0
+include_keys: [total_charge, initial_charges]
+train_val_split: random
+shuffle: true
+
+r_max: 5.0
+num_features: 32
+parity: true
+num_layers: 4
+num_layers_charge: 4
+invariant_neurons: 64
+one_hot2_num_categories: 50
+one_hot2_qmin: -0.5
+one_hot2_qmax: 0.5
+
+loss_coeffs:
+  forces: 1
+  total_energy: [1, PerAtomMSELoss]
+  initial_charges: [10, MSELoss]
+metrics_components:
+  - [forces, rmse]
+  - [total_energy, rmse, {PerAtom: true}]
+  - [initial_charges, rmse]
+metrics_key: validation_loss
+
+learning_rate: 0.005
+optimizer_name: Adam
+optimizer_amsgrad: true
+lr_scheduler_name: ReduceLROnPlateau
+use_ema: true
+ema_decay: 0.99
+
+early_stopping_lower_bounds:
+  LR: 1.0e-6
+early_stopping_patiences:
+  validation_loss: 100
+early_stopping_upper_bounds:
+  cumulative_wall: 1.0e+100
+
+per_species_rescale_scales: dataset_forces_rms
+use_ewald_scaling: true
+validation_batch_size: 100

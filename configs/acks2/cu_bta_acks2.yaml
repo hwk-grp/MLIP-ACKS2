@@ -1,0 +1,25 @@
+# Cu-BTA ACKS2 training.
+include_file_as_baseline_config: configs/base.yaml
+
+dataset_file_name: datasets/Cu-BTA/Cu-BTA.extxyz
+chemical_symbols: [H, C, N, Cu]
+atomic_numbers: [1, 6, 7, 29]
+l_max: 1
+invariant_layers: 3
+pbc: true
+
+batch_size: 1
+n_train: 280
+n_val: 60
+max_epochs: 2000
+lr_scheduler_factor: 0.8
+lr_scheduler_patience: 50
+early_stopping_delta:
+  validation_loss: 0.001
+report_init_validation: false
+metrics_key: training_loss
+
+root: results/acks2/cu_bta
+run_name: cu_bta_acks2
+model_type: acks2
+acks2_residual_alpha: 0.5
