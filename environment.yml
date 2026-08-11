@@ -1,0 +1,10 @@
+name: nequip-acks2
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.12
+  - pip
+  - setuptools
+  - wheel
+
+# Then install one of: requirements-cu126.txt, requirements-cpu.txt
